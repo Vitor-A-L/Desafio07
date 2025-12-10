@@ -74,7 +74,10 @@
       }
     }
     let valortotal = total(precos);
-    let { desconto, resultado } = aplicaDesconto(categoria, valortotal);
+    let retorna = aplicaDesconto(categoria, valortotal);
+    let desconto = retorna.desconto;
+    let resultado = retorna.resultado;
+
     document.write(`------------------Recibo---------------------- <br>`);
     document.write(`Itens no carrinho ${itensCarrinho.join(`, `)} <br>`);
     document.write(`Total da compra ${valortotal.toFixed(2)} <br>`);
