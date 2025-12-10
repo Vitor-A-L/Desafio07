@@ -41,7 +41,7 @@
     }
     return total;
   }
-  function aplicaDesconto(categoriaCliente, all) {
+  function aplicaDesconto(categoriaCliente, valortotal) {
     let desconto = 0;
     if (categoriaCliente === `premium`) {
       desconto = 0.20;
@@ -50,10 +50,10 @@
     } else if (categoriaCliente === `standard`) {
       desconto = 0.05;
     }
-    if (all > 500) {
+    if (valortotal > 500) {
       desconto += 0.05;
     }
-    let resultado = all - desconto * all;
+    let resultado = valortotal - (desconto * valortotal);
     return { desconto, resultado };
   }
   function Recibo(itensCarrinho, precos) {
