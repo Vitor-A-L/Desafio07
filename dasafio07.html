@@ -1,0 +1,86 @@
+<script>
+  let itensCarrinho = ["Camiseta", "Calça", "Meia"];
+  let precos = [50, 150, 15];
+
+  function ValidarCliente() {
+    let categoriaCliente = prompt(`Qual é o sua categoria(Premium, Gold, Standard)`).toLowerCase();
+
+    while (categoriaCliente !== `premium` && categoriaCliente !== `gold` && categoriaCliente !== `standard`) {
+      alert(`Categoria de cliente não é valida`);
+      categoriaCliente = prompt("Digite novamente (Premium, Gold, Standard)").toLowerCase();
+    }
+    return categoriaCliente;
+  }
+
+  function botarItens(itensCarrinho, precos) {
+    let nome = prompt(`Qual é o item que você quer adicionar ao carrinho?`);
+    let valor = Number(prompt(`Qual é o valor do produto?`));
+    while (valor < 0 || isNaN(valor)) {
+      alert(`Valor inválido`);
+      valor = Number(prompt("Digite o preço novamente:"));
+    }
+    itensCarrinho.push(nome);
+    precos.push(valor);
+    alert(`adicionado ao carrinho`);
+  }
+
+  function RemoverItens(itensCarrinho, precos) {
+    let indic = Number(prompt(`Escolha o item que você quer remover pelo índice(0 = primeiro item)`));
+    if (indic >= 0 && indic < itensCarrinho.length) {
+      itensCarrinho.splice(indic, 1);
+      precos.splice(indic, 1);
+    } else {
+      alert(`Valor inválido`);
+    }
+  }
+
+  function total(precos) {
+    let total = 0;
+    for (let i of precos) {
+      total += i;
+    }
+    return total;
+  }
+  function aplicaDesconto(categoriaCliente, all) {
+    let desconto = 0;
+    if (categoriaCliente === `premium`) {
+      desconto = 0.20;
+    } else if (categoriaCliente === `gold`) {
+      desconto = 0.15;
+    } else if (categoriaCliente === `standard`) {
+      desconto = 0.05;
+    }
+    if (all > 500) {
+      desconto += 0.05;
+    }
+    let resultado = all - desconto * all;
+    return { desconto, resultado };
+  }
+  function Recibo(itensCarrinho, precos) {
+    let categoria = ValidarCliente();
+    let opcoes = 0;
+
+    while (opcoes != 3) {
+      opcoes = Number(prompt(`Escolha uma opção(1 - adicionar item, 2 - remover item, 3 - finalizar compra)`));
+      
+      if (opcoes === 1) {
+        botarItens(itensCarrinho, precos);
+      } else if (opcoes === 2) {
+        RemoverItens(itensCarrinho, precos);
+      } else if (opcoes === 3) {
+      alert(`Você terminou a sua compra`)
+      } else {
+        alert(`Valor inválido`);
+      }
+    }
+    let valortotal = total(precos);
+    let { desconto, resultado } = aplicaDesconto(categoria, valortotal);
+    document.write(`------------------Recibo---------------------- <br>`);
+    document.write(`Itens no carrinho ${itensCarrinho.join(`, `)} <br>`);
+    document.write(`Total da compra ${valortotal.toFixed(2)} <br>`);
+    document.write(`O desconto foi de ${desconto * 100}% <br>`);
+    document.write(`O valor final da sua conta é de ${resultado.toFixed(2)}`);
+  }
+
+  Recibo(itensCarrinho, precos);
+</script>
